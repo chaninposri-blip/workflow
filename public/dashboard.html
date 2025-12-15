@@ -1,0 +1,14 @@
+
+<h2>Dashboard</h2>
+<canvas id="c"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+fetch('/api/statistics/monthly').then(r=>r.json()).then(d=>{
+  const labels=[...new Set(d.map(x=>x.month))];
+  const units=[...new Set(d.map(x=>x.unit))];
+  const datasets=units.map(u=>({label:u,data:labels.map(m=>{
+    const f=d.find(x=>x.month===m&&x.unit===u);return f?f.total:0;
+  })}));
+  new Chart(document.getElementById('c'),{type:'bar',data:{labels,datasets}});
+});
+</script>
